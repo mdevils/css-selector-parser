@@ -17,21 +17,21 @@ All notable changes to this project will be documented in this file. See [standa
 
 * Add support for parsing & nesting selector ([300f177](https://github.com/mdevils/css-selector-parser/commit/300f1771c94b2ef25065a1fd63d1b1d8ddc09b7b))
 
-### [3.1.3](https://github.com/mdevils/css-selector-parser/compare/v3.1.2...v3.1.3) (2025-06-23)
+## [3.1.3](https://github.com/mdevils/css-selector-parser/compare/v3.1.2...v3.1.3) (2025-06-23)
 
 
 ### Bug Fixes
 
 * ::part() takes a string, not a selector ([db4dd40](https://github.com/mdevils/css-selector-parser/commit/db4dd402ba63715532e19c5ffebe7509e227ae4b))
 
-### [3.1.2](https://github.com/mdevils/css-selector-parser/compare/v3.1.1...v3.1.2) (2025-04-13)
+## [3.1.2](https://github.com/mdevils/css-selector-parser/compare/v3.1.1...v3.1.2) (2025-04-13)
 
 
 ### Bug Fixes
 
 * improve documentation ([b127517](https://github.com/mdevils/css-selector-parser/commit/b127517d95111db22bbdbbb29fce9d6b2d0525b0))
 
-### [3.1.1](https://github.com/mdevils/css-selector-parser/compare/v3.1.0...v3.1.1) (2025-03-16)
+## [3.1.1](https://github.com/mdevils/css-selector-parser/compare/v3.1.0...v3.1.1) (2025-03-16)
 
 ## [3.1.0](https://github.com/mdevils/css-selector-parser/compare/v3.0.5...v3.1.0) (2025-03-16)
 
@@ -55,35 +55,35 @@ All notable changes to this project will be documented in this file. See [standa
 
 * imports ([1422594](https://github.com/mdevils/css-selector-parser/commit/14225949d3aff66f8ba872de662d2da34265fb90))
 
-### [3.0.5](https://github.com/mdevils/css-selector-parser/compare/v3.0.4...v3.0.5) (2024-03-02)
+## [3.0.5](https://github.com/mdevils/css-selector-parser/compare/v3.0.4...v3.0.5) (2024-03-02)
 
 
 ### Bug Fixes
 
 * single hyphen is not a valid identifier, throwing an exception, closes [#38](https://github.com/mdevils/css-selector-parser/issues/38) ([2520a49](https://github.com/mdevils/css-selector-parser/commit/2520a494ec81f02c42b28b9ba92c4a2ab33b6fbc))
 
-### [3.0.4](https://github.com/mdevils/css-selector-parser/compare/v3.0.3...v3.0.4) (2023-12-15)
+## [3.0.4](https://github.com/mdevils/css-selector-parser/compare/v3.0.3...v3.0.4) (2023-12-15)
 
 
 ### Bug Fixes
 
 * align identifier and string parsing and rendering with CSS standards, closes [#36](https://github.com/mdevils/css-selector-parser/issues/36), closes [#37](https://github.com/mdevils/css-selector-parser/issues/37) ([ac0dbc0](https://github.com/mdevils/css-selector-parser/commit/ac0dbc000eff84519841adeadb31404253e5b372))
 
-### [3.0.3](https://github.com/mdevils/css-selector-parser/compare/v3.0.2...v3.0.3) (2023-12-08)
+## [3.0.3](https://github.com/mdevils/css-selector-parser/compare/v3.0.2...v3.0.3) (2023-12-08)
 
 
 ### Bug Fixes
 
 * align identifier parsing with CSS standards and browser behaviour ([6087705](https://github.com/mdevils/css-selector-parser/commit/6087705a2e50fa8ce7d27b408d26fdfdc355df3a))
 
-### [3.0.2](https://github.com/mdevils/css-selector-parser/compare/v3.0.1...v3.0.2) (2023-11-21)
+## [3.0.2](https://github.com/mdevils/css-selector-parser/compare/v3.0.1...v3.0.2) (2023-11-21)
 
 
 ### Bug Fixes
 
 * identifier parsing for ids, classes, pseudo-classes and pseudo-elements ([d222dfd](https://github.com/mdevils/css-selector-parser/commit/d222dfdf8b37502edef6d9c5a73a15c93452f7f3))
 
-### [3.0.1](https://github.com/mdevils/css-selector-parser/compare/v3.0.0...v3.0.1) (2023-11-20)
+## [3.0.1](https://github.com/mdevils/css-selector-parser/compare/v3.0.0...v3.0.1) (2023-11-20)
 
 
 ### Bug Fixes

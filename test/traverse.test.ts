@@ -263,6 +263,7 @@ describe('traverse', () => {
                 'Rule',
                 'PseudoClass',
                 'FormulaOfSelector',
+                'Selector',
                 'Rule',
                 'TagName',
                 'ClassName'

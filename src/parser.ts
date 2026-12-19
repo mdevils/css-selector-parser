@@ -520,33 +520,31 @@ export function createParser(
         return parseInt(result);
     }
 
-    const isNumberStart = () => is('-') || is('+') || digitsChars[chr];
-
     function parseFormula(): [number, number] {
-        if (is('e') || is('o')) {
+        if (is('e') || is('E') || is('o') || is('O')) {
+            const savedPos = pos;
             const ident = parseIdentifier();
-            if (ident === 'even') {
+            const identLower = ident?.toLowerCase();
+            if (identLower === 'even') {
                 skipWhitespace();
                 return [2, 0];
             }
-            if (ident === 'odd') {
+            if (identLower === 'odd') {
                 skipWhitespace();
                 return [2, 1];
             }
+            rewind(savedPos);
         }
 
         let firstNumber: null | number = null;
         let firstNumberMultiplier = 1;
-        if (is('-')) {
+        if (is('-') || is('+')) {
+            firstNumberMultiplier = is('-') ? -1 : 1;
             next();
-            firstNumberMultiplier = -1;
         }
-        if (isNumberStart()) {
-            if (is('+')) {
-                next();
-            }
+        if (digitsChars[chr]) {
             firstNumber = parseNumber();
-            if (!is('\\') && !is('n')) {
+            if (!is('\\') && !is('n') && !is('N')) {
                 return [0, firstNumber * firstNumberMultiplier];
             }
         }
@@ -565,7 +563,7 @@ export function createParser(
         } else {
             identifier = readAndNext();
         }
-        assert(identifier === 'n', 'Formula parse error: expected "n".');
+        assert(identifier.toLowerCase() === 'n', 'Formula parse error: expected "n".');
         skipWhitespace();
         if (is('+') || is('-')) {
             const sign = is('+') ? 1 : -1;
@@ -612,15 +610,15 @@ export function createParser(
                 };
                 if (signature.ofSelector) {
                     skipWhitespace();
-                    if (is('o') || is('\\')) {
+                    if (is('o') || is('O') || is('\\')) {
                         const ident = parseIdentifier();
-                        assert(ident === 'of', 'Formula of selector parse error.');
+                        assert(ident?.toLowerCase() === 'of', 'Formula of selector parse error.');
                         skipWhitespace();
                         argument = {
                             type: 'FormulaOfSelector',
                             a,
                             b,
-                            selector: parseRule()
+                            selector: parseSelector()
                         };
                     }
                 }
@@ -770,15 +768,16 @@ export function createParser(
                 assert(isDoubleColon || pseudoName, 'Expected pseudo-class name.');
                 assert(!isDoubleColon || pseudoName, 'Expected pseudo-element name.');
                 assert(pseudoName, 'Expected pseudo-class name.');
+                const pseudoNameLower = pseudoName.toLowerCase();
                 if (
                     !isDoubleColon ||
                     pseudoElementsAcceptUnknown ||
-                    Object.prototype.hasOwnProperty.call(pseudoElementsDefinitions, pseudoName)
+                    Object.prototype.hasOwnProperty.call(pseudoElementsDefinitions, pseudoNameLower)
                 ) {
                     // All good
                 } else {
                     // Generate a helpful error message with location information
-                    const locations = pseudoLocationIndex.pseudoElements[pseudoName];
+                    const locations = pseudoLocationIndex.pseudoElements[pseudoNameLower];
                     let errorMessage = `Unknown pseudo-element "${pseudoName}"`;
 
                     if (locations && locations.length > 0) {
@@ -793,11 +792,11 @@ export function createParser(
                     (isDoubleColon ||
                         (!isDoubleColon &&
                             pseudoElementsSingleColonNotationEnabled &&
-                            Object.prototype.hasOwnProperty.call(pseudoElementsDefinitions, pseudoName)));
+                            Object.prototype.hasOwnProperty.call(pseudoElementsDefinitions, pseudoNameLower)));
 
                 if (isPseudoElement) {
                     const signature =
-                        pseudoElementsDefinitions[pseudoName] ??
+                        pseudoElementsDefinitions[pseudoNameLower] ??
                         (pseudoElementsAcceptUnknown && defaultPseudoSignature);
 
                     const pseudoElement: AstPseudoElement = {
@@ -816,12 +815,13 @@ export function createParser(
                 } else {
                     assert(pseudoClassesEnabled, 'Pseudo-classes are not enabled.');
                     const signature =
-                        pseudoClassesDefinitions[pseudoName] ?? (pseudoClassesAcceptUnknown && defaultPseudoSignature);
+                        pseudoClassesDefinitions[pseudoNameLower] ??
+                        (pseudoClassesAcceptUnknown && defaultPseudoSignature);
                     if (signature) {
                         // All good
                     } else {
                         // Generate a helpful error message with location information
-                        const locations = pseudoLocationIndex.pseudoClasses[pseudoName];
+                        const locations = pseudoLocationIndex.pseudoClasses[pseudoNameLower];
                         let errorMessage = `Unknown pseudo-class: "${pseudoName}"`;
 
                         if (locations && locations.length > 0) {

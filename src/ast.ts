@@ -201,7 +201,7 @@ export interface AstFormulaOfSelector {
     /** Constant added to `a*n`. */
     b: number;
     /** Selector that goes after formula (i.e. `"div -> span"` in case of `":nth-child(2n + 1 of div > span)"` */
-    selector: AstRule;
+    selector: AstSelector;
 }
 /**
  * CSS Nesting Selector: `&`.

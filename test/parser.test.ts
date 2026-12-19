@@ -1243,6 +1243,129 @@ describe('parse()', () => {
                 );
             }
         });
+        it('should properly parse a leading "+" sign without digits before "n"', () => {
+            const sameFormulas = [':nth-child(+n+3)', ':nth-child(n+3)'];
+            for (const formula of sameFormulas) {
+                expect(parse(formula)).toEqual(
+                    ast.selector({
+                        rules: [
+                            ast.rule({
+                                items: [
+                                    ast.pseudoClass({
+                                        name: 'nth-child',
+                                        argument: ast.formula({a: 1, b: 3})
+                                    })
+                                ]
+                            })
+                        ]
+                    })
+                );
+            }
+        });
+        it('should treat "N" as case-insensitive in formulas', () => {
+            const sameFormulas = [':nth-child(2N+1)', ':nth-child(2n+1)', ':nth-child( 2\\4e+1 )'];
+            for (const formula of sameFormulas) {
+                expect(parse(formula)).toEqual(
+                    ast.selector({
+                        rules: [
+                            ast.rule({
+                                items: [
+                                    ast.pseudoClass({
+                                        name: 'nth-child',
+                                        argument: ast.formula({a: 2, b: 1})
+                                    })
+                                ]
+                            })
+                        ]
+                    })
+                );
+            }
+        });
+        it('should treat "even" and "odd" as case-insensitive in formulas', () => {
+            expect(parse(':nth-child(EVEN)')).toEqual(
+                ast.selector({
+                    rules: [
+                        ast.rule({
+                            items: [ast.pseudoClass({name: 'nth-child', argument: ast.formula({a: 2, b: 0})})]
+                        })
+                    ]
+                })
+            );
+            expect(parse(':nth-child(Odd)')).toEqual(
+                ast.selector({
+                    rules: [
+                        ast.rule({
+                            items: [ast.pseudoClass({name: 'nth-child', argument: ast.formula({a: 2, b: 1})})]
+                        })
+                    ]
+                })
+            );
+        });
+        it('should properly parse "of" with a selector list', () => {
+            expect(parse(':nth-child(2n+1 of .a, .b)')).toEqual(
+                ast.selector({
+                    rules: [
+                        ast.rule({
+                            items: [
+                                ast.pseudoClass({
+                                    name: 'nth-child',
+                                    argument: ast.formulaOfSelector({
+                                        a: 2,
+                                        b: 1,
+                                        selector: ast.selector({
+                                            rules: [
+                                                ast.rule({items: [ast.className({name: 'a'})]}),
+                                                ast.rule({items: [ast.className({name: 'b'})]})
+                                            ]
+                                        })
+                                    })
+                                })
+                            ]
+                        })
+                    ]
+                })
+            );
+        });
+        it('should treat "of" as case-insensitive', () => {
+            expect(parse(':nth-child(2n+1 OF .a)')).toEqual(
+                ast.selector({
+                    rules: [
+                        ast.rule({
+                            items: [
+                                ast.pseudoClass({
+                                    name: 'nth-child',
+                                    argument: ast.formulaOfSelector({
+                                        a: 2,
+                                        b: 1,
+                                        selector: ast.selector({
+                                            rules: [ast.rule({items: [ast.className({name: 'a'})]})]
+                                        })
+                                    })
+                                })
+                            ]
+                        })
+                    ]
+                })
+            );
+        });
+        it('should treat pseudo-class names as case-insensitive', () => {
+            expect(parse(':NOT(a)')).toEqual(
+                ast.selector({
+                    rules: [
+                        ast.rule({
+                            items: [
+                                ast.pseudoClass({
+                                    name: 'NOT',
+                                    argument: ast.selector({
+                                        rules: [ast.rule({items: [ast.tagName({name: 'a'})]})]
+                                    })
+                                })
+                            ]
+                        })
+                    ]
+                })
+            );
+        });
         it('should properly handle whitespace', () => {
             expect(parse(':lang( en )')).toEqual(
                 ast.selector({

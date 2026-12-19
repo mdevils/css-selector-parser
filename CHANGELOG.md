@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [4.0.0](https://github.com/mdevils/css-selector-parser/compare/v3.3.0...v4.0.0) (2026-12-19)
+
+
+### ⚠ BREAKING CHANGES
+
+* AstFormulaOfSelector.selector is now an AstSelector
+(selector list) instead of an AstRule, to support selector lists after "of"
+
+### Bug Fixes
+
+* parse case-insensitive An+B/pseudo-class names and nth-child of-selector lists ([#51](https://github.com/mdevils/css-selector-parser/issues/51)) ([3ecd2d6](https://github.com/mdevils/css-selector-parser/commit/3ecd2d660fdc3d4a6601f2d731b9f4bba94f83e2)), closes [#50](https://github.com/mdevils/css-selector-parser/issues/50)
+
 ## [3.3.0](https://github.com/mdevils/css-selector-parser/compare/v3.2.0...v3.3.0) (2025-12-14)
 
 
